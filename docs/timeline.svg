@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 316" width="960" height="316" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
+<rect width="960" height="316" rx="10" fill="#0f172a"/>
+<text x="24" y="34" fill="#f8fafc" font-size="18" font-weight="600">4 tests will start to fail, the first on 1 Jan 2027</text>
+<text x="24" y="58" fill="#94a3b8">today, 29 Dec 2026</text>
+<text x="936" y="58" fill="#94a3b8" text-anchor="end">28 Dec 2028</text>
+<path d="M25.2 68V288" stroke="#334155" stroke-dasharray="2 4"/>
+<path d="M26.5 68V288" stroke="#334155" stroke-dasharray="2 4"/>
+<path d="M27.7 68V288" stroke="#334155" stroke-dasharray="2 4"/>
+<path d="M32.7 68V288" stroke="#334155" stroke-dasharray="2 4"/>
+<path d="M62.7 68V288" stroke="#334155" stroke-dasharray="2 4"/>
+<path d="M138.9 68V288" stroke="#334155" stroke-dasharray="2 4"/>
+<path d="M252.6 68V288" stroke="#334155" stroke-dasharray="2 4"/>
+<path d="M480.0 68V288" stroke="#334155" stroke-dasharray="2 4"/>
+<path d="M557.5 68V288" stroke="#334155" stroke-dasharray="2 4"/>
+<path d="M936.0 68V288" stroke="#334155" stroke-dasharray="2 4"/>
+<text x="24" y="92" fill="#e2e8f0">test_orders_this_year</text>
+<text x="936" y="92" fill="#fca5a5" text-anchor="end">1 Jan 2027 · 2026 in tests/test_shop.py:22</text>
+<rect x="24" y="100" width="912" height="10" rx="3" fill="#22c55e"/>
+<rect x="27.7" y="100" width="908.3" height="10" rx="3" fill="#ef4444"/>
+<text x="24" y="138" fill="#e2e8f0">test_coupon_is_active</text>
+<text x="936" y="138" fill="#fca5a5" text-anchor="end">1 Apr 2027 · date(2027, 3, 31) in tests/test_shop.py:7</text>
+<rect x="24" y="146" width="912" height="10" rx="3" fill="#22c55e"/>
+<rect x="140.2" y="146" width="795.8" height="10" rx="3" fill="#ef4444"/>
+<text x="24" y="184" fill="#e2e8f0">test_token_is_valid</text>
+<text x="936" y="184" fill="#fca5a5" text-anchor="end">30 Jun 2027 · 2027-06-30 in tests/test_shop.py:13</text>
+<rect x="24" y="192" width="912" height="10" rx="3" fill="#22c55e"/>
+<rect x="252.6" y="192" width="683.4" height="10" rx="3" fill="#ef4444"/>
+<text x="24" y="230" fill="#e2e8f0">test_anniversary</text>
+<text x="936" y="230" fill="#fca5a5" text-anchor="end">29 Feb 2028</text>
+<rect x="24" y="238" width="912" height="10" rx="3" fill="#22c55e"/>
+<rect x="557.5" y="238" width="3.0" height="10" rx="3" fill="#ef4444"/>
+<text x="24" y="304" fill="#94a3b8" font-size="12">green: passes · red: fails · dotted: dates checked</text>
+</svg>

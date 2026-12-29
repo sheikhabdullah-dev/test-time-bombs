@@ -1,0 +1,44 @@
+name: Test Time Bombs
+description: Find tests that pass today and will fail on a future date, and the date in the code that causes it
+author: Sheikh Abdullah
+branding:
+  icon: clock
+  color: red
+inputs:
+  command:
+    description: The test command, such as "pytest" or "npx vitest"
+    required: true
+  within:
+    description: How far to look, such as 90d, 6m or 2y
+    default: 2y
+  fail-within:
+    description: Fail the job only for tests that fail this soon, such as 60d. Without it, any time bomb fails the job
+    default: ""
+  junit:
+    description: JUnit XML report that the test command writes, for runners other than pytest, Vitest and Jest
+    default: ""
+  working-directory:
+    description: Where to run the tests
+    default: "."
+runs:
+  using: composite
+  steps:
+    - name: Find time bombs
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        COMMAND: ${{ inputs.command }}
+        WITHIN: ${{ inputs.within }}
+        FAIL_WITHIN: ${{ inputs.fail-within }}
+        JUNIT: ${{ inputs.junit }}
+        PYTHONPATH: ""
+      run: |
+        report="$(mktemp)"
+        options=(--within "$WITHIN" --markdown "$report")
+        if [ -n "$FAIL_WITHIN" ]; then options+=(--fail-within "$FAIL_WITHIN"); fi
+        if [ -n "$JUNIT" ]; then options+=(--junit "$JUNIT"); fi
+        read -r -a command <<< "$COMMAND"
+        code=0
+        python3 "$GITHUB_ACTION_PATH/run.py" "${options[@]}" -- "${command[@]}" || code=$?
+        cat "$report" >> "$GITHUB_STEP_SUMMARY"
+        exit "$code"

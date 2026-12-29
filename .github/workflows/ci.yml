@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e . pytest ruff
+      - run: ruff check .
+      - run: pytest -q
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python -m pip install pytest
+      - name: Write a test that fails in 41 days
+        run: |
+          mkdir example
+          printf 'import time\n\ndef test_licence():\n    assert time.strftime("%%Y-%%m-%%d") <= "%s"\n' "$(date -d '+40 days' +%F)" > example/test_licence.py
+          cat example/test_licence.py
+      - id: scan
+        uses: ./
+        continue-on-error: true
+        with:
+          command: python -m pytest
+          working-directory: example
+      - name: The action has to fail
+        if: steps.scan.outcome != 'failure'
+        run: exit 1
