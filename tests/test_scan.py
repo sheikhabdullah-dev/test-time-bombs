@@ -83,6 +83,32 @@ def test_finds_the_date_in_a_data_file(project):
     assert bomb["causes"] == [{"file": "tests/data/coupon.json", "line": 1, "date": str(last)}]
 
 
+def test_runs_in_a_folder_below_the_project_root(project, tmp_path, monkeypatch):
+    last = today() + timedelta(days=10)
+    project.write("pyproject.toml", '[tool.pytest.ini_options]\ntestpaths = ["app"]\n')
+    project.write(
+        "app/test_a.py",
+        "from datetime import datetime, timezone\n\n"
+        f"def test_a():\n    assert str(datetime.now(timezone.utc).date()) <= '{last}'\n",
+    )
+    monkeypatch.chdir(tmp_path / "app")
+    assert main(["--within", "30d", "--json", str(tmp_path / "out.json"), "--", *PYTEST]) == 1
+    [bomb] = json.loads((tmp_path / "out.json").read_text())["time_bombs"]
+    assert bomb["file"] == "test_a.py"
+    assert [cause["date"] for cause in bomb["causes"]] == [str(last)]
+
+
+def test_a_file_that_cannot_run_alone_is_an_error(project, capsys):
+    project.write(
+        "test_a.py",
+        "import sys\nfrom datetime import datetime, timezone\n\n"
+        "if any(word.endswith('test_a.py') for word in sys.argv):\n    sys.exit('run them all')\n\n"
+        f"def test_a():\n    assert str(datetime.now(timezone.utc).date()) <= '{today()}'\n",
+    )
+    assert main(["--within", "2d", "--", *PYTEST]) == 2
+    assert "cannot run a test file on its own" in capsys.readouterr().err
+
+
 def test_finds_two_dates_that_have_to_move_together(project):
     last = today() + timedelta(days=10)
     project.write(

@@ -161,7 +161,10 @@ class _Search:
         """Run the tests once more on both days. Return sure failures, and tests that give mixed results."""
         files = self.files(tests)
         there = self.runner.run(offset * DAY, files=files).failed
-        here = self.runner.run(files=files).failed
+        alone = self.runner.run(files=files)
+        here = alone.failed
+        if files and here and not set(tests) & (alone.passed | set(here)):
+            raise RunError(f"cannot run a test file on its own: {next(iter(here.values())).message}")
         sure = {test: there[test] for test in tests if test in there and test not in here}
         return sure, [test for test in tests if test not in sure]
 

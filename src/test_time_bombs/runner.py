@@ -95,7 +95,8 @@ class Runner:
 
     def _report_options(self, report):
         if self.kind == "pytest":
-            return ["-p", "no:cacheprovider", "-o", "junit_family=xunit1", f"--junitxml={report}"]
+            # With the root set here, the report names files relative to this folder.
+            return [f"--rootdir={self.folder}", "-p", "no:cacheprovider", "-o", "junit_family=xunit1", f"--junitxml={report}"]
         if self.kind == "vitest":
             run = [] if "run" in self.command or "--run" in self.command else ["--run"]
             return run + ["--reporter=json", f"--outputFile={report}"]
